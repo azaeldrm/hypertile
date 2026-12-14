@@ -119,10 +119,6 @@ Card {
             value: null
         },
         {
-            label: "Dwindle · Hyprland",
-            value: "dwindle"
-        },
-        {
             label: "Scrolling · Hyprland",
             value: "scrolling"
         },

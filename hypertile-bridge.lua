@@ -993,14 +993,13 @@ function M.cycle_names()
 end
 
 -- The layout after `current` in the cycle: every layout name given, in
--- order, then dwindle. A current layout outside the cycle (scrolling, a
--- layout since deleted or taken out of the cycle) starts it over.
+-- order. A current layout outside the cycle starts it over.
 function M.cycle_target(current, names, reverse)
   local cycle = {}
   for _, n in ipairs(names) do
     cycle[#cycle + 1] = "lua:" .. n
   end
-  cycle[#cycle + 1] = "dwindle"
+  if #cycle == 0 then return current end
   local at = 0
   for i, l in ipairs(cycle) do
     if l == current then
